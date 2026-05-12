@@ -1,0 +1,167 @@
+/* ============================================================
+   GLOBAL STYLES
+   This file controls the look and feel of the entire site.
+   
+   TO CUSTOMIZE COLORS: Edit the values inside :root {}
+   TO CHANGE FONTS: Update the font-family lines below and
+   also update the Google Fonts link in index.html
+   ============================================================ */
+
+:root {
+  /* --- WARM EARTHY COLOR PALETTE --- */
+  --color-bg:           #0f0d0b;   /* Near-black warm base */
+  --color-bg-2:         #1a1612;   /* Slightly lighter for card backgrounds */
+  --color-bg-3:         #231f1a;   /* Hover / elevated surfaces */
+  --color-surface:      #2e2822;   /* Card surfaces */
+
+  --color-accent:       #c8956c;   /* Warm terracotta — main accent */
+  --color-accent-muted: #a07050;   /* Muted version for subtlety */
+  --color-accent-light: #e8b99a;   /* Lighter for highlights */
+  --color-gold:         #d4a96a;   /* Warm gold for special highlights */
+
+  --color-text:         #f0ebe4;   /* Warm near-white for body text */
+  --color-text-muted:   #9a8f85;   /* Muted text for labels/captions */
+  --color-text-dim:     #5a524a;   /* Very dim — dividers, placeholders */
+
+  --color-border:       rgba(200, 149, 108, 0.15); /* Subtle accent border */
+  --color-border-hover: rgba(200, 149, 108, 0.4);
+
+  /* --- TYPOGRAPHY --- */
+  --font-display: 'Cormorant Garamond', Georgia, serif;  /* Headings — elegant & editorial */
+  --font-body:    'Jost', sans-serif;                     /* Body — clean & modern */
+
+  /* --- SPACING SCALE --- */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  2rem;
+  --space-xl:  4rem;
+  --space-2xl: 8rem;
+
+  /* --- MOTION --- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout:  cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast:   200ms;
+  --duration-med:    400ms;
+  --duration-slow:   700ms;
+
+  /* --- LAYOUT --- */
+  --max-width: 1200px;
+  --nav-height: 70px;
+}
+
+/* --- RESET --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-accent-muted); border-radius: 3px; }
+
+/* --- BASE ELEMENTS --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+/* --- UTILITY CLASSES --- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.section {
+  padding: var(--space-2xl) 0;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--color-text);
+  margin-bottom: var(--space-sm);
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--color-accent);
+  margin: var(--space-lg) 0 var(--space-xl);
+  opacity: 0.6;
+}
+
+/* --- FADE-IN ANIMATION (used by multiple components) --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp var(--duration-slow) var(--ease-out) forwards;
+}
+
+/* --- GRAIN TEXTURE OVERLAY (subtle organic feel) --- */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}

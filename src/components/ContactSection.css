@@ -1,0 +1,95 @@
+/* ============================================================
+   CONTACT SECTION STYLES
+   ============================================================ */
+
+.contact-section {
+  background: var(--color-bg);
+  padding-bottom: 0;
+}
+
+.contact-section__inner {
+  max-width: 640px;
+}
+
+.contact-section__body {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: var(--space-xl);
+}
+
+/* Social link buttons */
+.contact-section__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.contact-section__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    color var(--duration-med),
+    border-color var(--duration-med),
+    background var(--duration-med),
+    transform var(--duration-med) var(--ease-out);
+}
+
+.contact-section__link:hover {
+  color: var(--color-accent-light);
+  border-color: var(--color-border-hover);
+  background: rgba(200, 149, 108, 0.06);
+  transform: translateY(-3px);
+}
+
+/* Placeholder text when no links set */
+.contact-section__placeholder {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  border: 1px dashed var(--color-border);
+  padding: var(--space-lg);
+}
+
+.contact-section__placeholder code {
+  font-family: monospace;
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+/* Footer bar */
+.contact-section__footer {
+  margin-top: var(--space-2xl);
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.contact-section__footer p {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+}
+
+.contact-section__footer-sub {
+  opacity: 0.5;
+}
+
+@media (max-width: 600px) {
+  .contact-section__footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}

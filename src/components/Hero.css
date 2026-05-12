@@ -1,0 +1,157 @@
+/* ============================================================
+   HERO STYLES
+   ============================================================ */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* The canvas sits behind everything */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Warm radial glow — the "heart" of the hero */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 55%,
+    rgba(180, 100, 50, 0.12) 0%,
+    rgba(100, 60, 30, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 var(--space-lg);
+}
+
+.hero__eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 16vw, 13rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  /* Subtle warm glow on the name text */
+  text-shadow:
+    0 0 80px rgba(200, 149, 108, 0.25),
+    0 0 160px rgba(200, 149, 108, 0.1);
+}
+
+.hero__rule {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  margin: var(--space-lg) auto;
+  /* The rule animates from width 0 to 200px */
+  animation: ruleExpand 1s var(--ease-out) 0.55s forwards;
+}
+
+@keyframes ruleExpand {
+  to { width: 200px; }
+}
+
+.hero__tagline {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  max-width: 440px;
+  margin: 0 auto var(--space-xl);
+  font-weight: 300;
+}
+
+/* CTA Button */
+.hero__cta {
+  display: inline-block;
+  padding: 0.85rem 2.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent-light);
+  border: 1px solid var(--color-border);
+  transition:
+    background var(--duration-med) var(--ease-out),
+    border-color var(--duration-med),
+    color var(--duration-med),
+    transform var(--duration-med) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated fill on hover */
+.hero__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: translateY(100%);
+  transition: transform var(--duration-med) var(--ease-out);
+  z-index: -1;
+}
+
+.hero__cta:hover {
+  color: var(--color-bg);
+  border-color: var(--color-accent);
+}
+
+.hero__cta:hover::before {
+  transform: translateY(0);
+}
+
+/* Scroll indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  opacity: 0;
+  animation: fadeIn 1s var(--ease-out) 1.5s forwards;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--color-accent-muted));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 0.9; transform: scaleY(1.2); }
+}
+
+.hero__scroll-indicator span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
