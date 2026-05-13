@@ -155,3 +155,84 @@
   text-transform: uppercase;
   color: var(--color-text-dim);
 }
+// ... existing code ...
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #050505 70%);
+}
+
+// ... existing code ...
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 clamp(1.5rem, 4vw, 4rem);
+  max-width: 1000px;
+}
+
+// ... existing code ...
+
+.hero__name {
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 4px 30px rgba(0,0,0,0.45);
+}
+
+// ... existing code ...
+
+.hero__tagline {
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+// ... existing code ...
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.5rem;
+  padding: 0.95rem 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  transition:
+    transform 0.45s ease,
+    background 0.45s ease,
+    border-color 0.45s ease,
+    opacity 0.45s ease;
+}
+
+.hero__cta:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+// ... existing code ...
+
+.hero__scroll-indicator {
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+.hero__scroll-indicator:hover {
+  opacity: 0.9;
+}
