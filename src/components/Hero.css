@@ -65,14 +65,21 @@
 .hero__rule {
   width: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
   margin: var(--space-lg) auto;
   /* The rule animates from width 0 to 200px */
   animation: ruleExpand 1s var(--ease-out) 0.55s forwards;
 }
 
 @keyframes ruleExpand {
-  to { width: 200px; }
+  to {
+    width: 200px;
+  }
 }
 
 .hero__tagline {
@@ -104,7 +111,7 @@
 
 /* Animated fill on hover */
 .hero__cta::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: var(--color-accent);
@@ -140,13 +147,24 @@
 .hero__scroll-line {
   width: 1px;
   height: 40px;
-  background: linear-gradient(to bottom, transparent, var(--color-accent-muted));
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-accent-muted)
+  );
   animation: scrollPulse 2s ease-in-out infinite;
 }
 
 @keyframes scrollPulse {
-  0%, 100% { opacity: 0.4; transform: scaleY(1); }
-  50%       { opacity: 0.9; transform: scaleY(1.2); }
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1.2);
+  }
 }
 
 .hero__scroll-indicator span {
@@ -155,7 +173,6 @@
   text-transform: uppercase;
   color: var(--color-text-dim);
 }
-// ... existing code ...
 
 .hero {
   position: relative;
@@ -167,8 +184,6 @@
   background: radial-gradient(circle at center, #1a1a1a 0%, #050505 70%);
 }
 
-// ... existing code ...
-
 .hero__content {
   position: relative;
   z-index: 2;
@@ -177,18 +192,14 @@
   max-width: 1000px;
 }
 
-// ... existing code ...
-
 .hero__name {
   font-size: clamp(4rem, 10vw, 9rem);
   font-weight: 300;
   line-height: 0.95;
   letter-spacing: -0.03em;
   color: rgba(255, 255, 255, 0.96);
-  text-shadow: 0 4px 30px rgba(0,0,0,0.45);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
 }
-
-// ... existing code ...
 
 .hero__tagline {
   max-width: 700px;
@@ -197,8 +208,6 @@
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.72);
 }
-
-// ... existing code ...
 
 .hero__cta {
   display: inline-flex;
@@ -225,8 +234,6 @@
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.3);
 }
-
-// ... existing code ...
 
 .hero__scroll-indicator {
   opacity: 0.55;
