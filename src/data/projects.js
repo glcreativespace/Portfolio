@@ -123,6 +123,17 @@ export const projects = [
     tags: ["Graphic Design", "Ministry", "Visual Media"],
     featured: true,
   },
+  {
+    id: 9,
+    title: "Voice in the Wilderness",
+    category: "ministry",
+    mediaType: "youtube",
+    videoUrl: "https://www.youtube.com/watch?v=iBRsUbKewyo",
+    thumbnail: "https://img.youtube.com/vi/iBRsUbKewyo/maxresdefault.jpg",
+    description: "An immersive, cinematic capture of raw outdoor proclamation — capturing the acoustic resonance of scriptural truth declared under the open sky.",
+    tags: ["Outdoor Preaching", "Scriptural Proclamation", "Documentary Video", "Sony a7III"],
+    featured: true,
+  },
 
 ];
 

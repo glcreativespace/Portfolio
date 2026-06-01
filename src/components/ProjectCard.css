@@ -161,3 +161,36 @@
   color: var(--color-text);
   line-height: 1.3;
 }
+
+/* ============================================================
+   Cinematic YouTube Embed Additions
+   ============================================================ */
+
+.project-card__iframe-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.project-card__iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Disable translate shifts when a video is actively playing inside the card */
+.project-card.is-playing {
+  transform: none !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.project-card.is-playing .project-card__image-wrap {
+  cursor: default !important;
+}
+
